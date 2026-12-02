@@ -1,22 +1,11 @@
 import { getWhatsAppUrl } from "../config/whatsapp";
-import { InstagramIcon, FacebookIcon, WhatsAppIcon } from "./Icons";
+import { WhatsAppIcon } from "./Icons";
 
-const SOCIAL_LINKS = [
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/balcarceseguros/",
-    icon: InstagramIcon,
-  },
-  {
-    name: "Facebook",
-    href: "https://www.facebook.com/seguros.gbalcarce",
-    icon: FacebookIcon,
-  },
-  {
-    name: "WhatsApp",
-    href: getWhatsAppUrl("footer"),
-    icon: WhatsAppIcon,
-  },
+const FOOTER_NAV = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Coberturas", href: "#coberturas" },
+  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Compañías", href: "#companias" },
 ];
 
 export default function Footer() {
@@ -25,8 +14,9 @@ export default function Footer() {
   return (
     <footer className="bg-[#0B1F3A] text-white">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-between gap-8 text-center sm:flex-row sm:text-left">
-          <div className="flex flex-col items-center sm:items-start">
+        <div className="flex flex-col items-center gap-8 text-center md:flex-row md:items-center md:justify-between md:text-left">
+          {/* Marca y datos institucionales */}
+          <div className="flex flex-col items-center md:items-start">
             <a
               href="#inicio"
               aria-label="Balcarce Seguros - Inicio"
@@ -38,7 +28,7 @@ export default function Footer() {
                 className="h-14 w-14 sm:h-16 sm:w-16 object-contain rounded-2xl ring-1 ring-white/20 shadow-sm"
               />
             </a>
-            <p className="mt-3 text-sm text-slate-300">
+            <p className="mt-3 text-sm font-medium text-slate-200">
               Productor Asesor de Seguros • Mat. SSN N° 101.757
             </p>
             <p className="mt-0.5 text-xs text-slate-400">
@@ -46,20 +36,34 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            {SOCIAL_LINKS.map(({ name, href, icon: Icon }) => (
+          {/* Enlaces internos */}
+          <nav
+            aria-label="Navegación del pie de página"
+            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm font-medium text-slate-300"
+          >
+            {FOOTER_NAV.map(({ label, href }) => (
               <a
-                key={name}
+                key={href}
                 href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={name}
-                title={name}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-slate-300 transition-all duration-200 hover:border-white/35 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                className="transition-colors duration-200 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-sm"
               >
-                <Icon className="h-5 w-5" />
+                {label}
               </a>
             ))}
+          </nav>
+
+          {/* Acceso directo a WhatsApp */}
+          <div className="flex items-center justify-center md:justify-end">
+            <a
+              href={getWhatsAppUrl("footer")}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Contactar por WhatsApp con Balcarce Seguros"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-5 py-2.5 min-h-[44px] text-sm font-medium text-white transition-all duration-200 hover:border-white/40 hover:bg-white/15 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+            >
+              <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
+              <span>WhatsApp directo</span>
+            </a>
           </div>
         </div>
 
